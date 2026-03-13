@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import axios from 'axios';
 import './App.css';
-import ResumeUploader from './components/ResumeUploader';
-import AnalysisResults from './components/AnalysisResults';
+import ResumeUploader from './components/ResumeUploader.jsx';
+import AnalysisResults from './components/AnalysisResults.jsx';
 
 // API base URL - can be configured via environment variable
 const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:5000/api';

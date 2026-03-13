@@ -1,3 +1,11 @@
+:root {
+  --primary: #0B3D56;
+  --primary-dark: #0A2E47;
+  --accent: #5BA3C3;
+  --background: #F0F4F7;
+  --surface: #FFFFFF;
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -10,7 +18,7 @@ body {
     sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background: linear-gradient(135deg, #e8f7f6 0%, #f0f8f9 100%);
+  background: linear-gradient(135deg, #EEF3FC 0%, #E7EEFB 100%);
   min-height: 100vh;
   padding: 20px;
 }
@@ -30,8 +38,8 @@ body {
 .header h1 {
   font-size: 3rem;
   margin-bottom: 10px;
-  text-shadow: 0 2px 4px rgba(0, 168, 168, 0.1);
-  color: #00a8a8;
+  text-shadow: 0 2px 4px rgba(11, 94, 215, 0.1);
+  color: var(--primary);
 }
 
 .header p {
@@ -40,7 +48,7 @@ body {
 }
 
 .container {
-  background: white;
+  background: var(--surface);
   border-radius: 20px;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
   padding: 40px;
@@ -52,31 +60,31 @@ body {
 }
 
 .upload-box {
-  border: 3px dashed #00a8a8;
+  border: 3px dashed var(--primary);
   border-radius: 15px;
   padding: 60px 40px;
   text-align: center;
-  background: linear-gradient(135deg, #f0f8f7 0%, #e8f5f5 100%);
+  background: linear-gradient(135deg, #EEF3FC 0%, #E7EEFB 100%);
   transition: all 0.3s ease;
   cursor: pointer;
 }
 
 .upload-box:hover {
-  border-color: #008888;
-  background: linear-gradient(135deg, #e8f5f5 0%, #e0f2f1 100%);
+  border-color: var(--primary-dark);
+  background: linear-gradient(135deg, #E7EEFB 0%, #DFE9F8 100%);
   transform: translateY(-2px);
 }
 
 .upload-box.drag-over {
-  border-color: #008888;
-  background: linear-gradient(135deg, #d4f1f0 0%, #c7eceb 100%);
+  border-color: var(--primary-dark);
+  background: linear-gradient(135deg, #DFE9F8 0%, #D7DFF5 100%);
   transform: scale(1.02);
 }
 
 .upload-icon {
   font-size: 4rem;
   margin-bottom: 20px;
-  color: #00a8a8;
+  color: var(--primary);
 }
 
 .upload-box h3 {
@@ -95,8 +103,8 @@ body {
 }
 
 .file-info {
-  background: #e8f7f6;
-  border: 2px solid #00a8a8;
+  background: #EEF3FC;
+  border: 2px solid var(--primary);
   border-radius: 10px;
   padding: 15px;
   margin-top: 15px;
@@ -110,7 +118,7 @@ body {
   align-items: center;
   gap: 10px;
   font-weight: 500;
-  color: #008888;
+  color: var(--primary-dark);
 }
 
 .remove-file-btn {
@@ -142,7 +150,7 @@ body {
   width: 100%;
   min-height: 120px;
   padding: 15px;
-  border: 2px solid #d4f1f0;
+  border: 2px solid #D4F0F5;
   border-radius: 10px;
   font-family: inherit;
   font-size: 1rem;
@@ -152,12 +160,12 @@ body {
 
 .job-description-textarea:focus {
   outline: none;
-  border-color: #00a8a8;
-  box-shadow: 0 0 0 3px rgba(0, 168, 168, 0.1);
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(11, 94, 215, 0.1);
 }
 
 .analyze-btn {
-  background: linear-gradient(135deg, #00a8a8 0%, #0088aa 100%);
+  background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
   color: white;
   border: none;
   padding: 16px 48px;
@@ -167,12 +175,12 @@ body {
   cursor: pointer;
   width: 100%;
   transition: all 0.3s ease;
-  box-shadow: 0 4px 15px rgba(0, 168, 168, 0.4);
+  box-shadow: 0 4px 15px rgba(11, 94, 215, 0.4);
 }
 
 .analyze-btn:hover:not(:disabled) {
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(0, 168, 168, 0.6);
+  box-shadow: 0 6px 20px rgba(11, 94, 215, 0.6);
 }
 
 .analyze-btn:disabled {
@@ -218,7 +226,7 @@ body {
 }
 
 .results-container {
-  background: white;
+  background: var(--surface);
   border-radius: 20px;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
   padding: 40px;
@@ -267,9 +275,9 @@ body {
 }
 
 .score-card {
-  background: linear-gradient(135deg, #f8fbfc 0%, #f0f8fa 100%);
-  border: 2px solid #e0f2f1;
-  border-left: 5px solid #00a8a8;
+  background: linear-gradient(135deg, #F0F4F9 0%, #EBF0F7 100%);
+  border: 2px solid #D4DCED;
+  border-left: 5px solid var(--primary);
   border-radius: 12px;
   padding: 24px;
   transition: all 0.3s ease;
@@ -277,7 +285,7 @@ body {
 
 .score-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 8px 24px rgba(0, 168, 168, 0.15);
+  box-shadow: 0 8px 24px rgba(11, 94, 215, 0.15);
 }
 
 .score-label {
@@ -291,7 +299,7 @@ body {
 
 .score-value {
   font-size: 2.5rem;
-  color: #00a8a8;
+  color: var(--primary);
   font-weight: 700;
   margin-bottom: 12px;
 }
@@ -307,7 +315,7 @@ body {
 .score-fill {
   height: 100%;
   transition: width 1s ease-out;
-  background: linear-gradient(90deg, #00a8a8 0%, #0088aa 100%);
+  background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 100%);
 }
 
 /* Sections Grid */
@@ -319,16 +327,16 @@ body {
 }
 
 .section-box {
-  background: linear-gradient(135deg, #ffffff 0%, #f5fffe 100%);
-  border: 2px solid #d4f1f0;
+  background: linear-gradient(135deg, var(--surface) 0%, #F8FAFB 100%);
+  border: 2px solid #D4DCED;
   border-radius: 12px;
   padding: 24px;
   transition: all 0.3s ease;
 }
 
 .section-box:hover {
-  border-color: #00a8a8;
-  box-shadow: 0 8px 24px rgba(0, 168, 168, 0.1);
+  border-color: var(--primary);
+  box-shadow: 0 8px 24px rgba(11, 94, 215, 0.1);
 }
 
 .section-title {
@@ -336,7 +344,7 @@ body {
   font-size: 1.2rem;
   margin: 0 0 16px 0;
   padding-bottom: 12px;
-  border-bottom: 2px solid #00a8a8;
+  border-bottom: 2px solid var(--primary);
 }
 
 .section-content {
@@ -354,7 +362,7 @@ body {
 }
 
 .section-bullet {
-  color: #00a8a8;
+  color: var(--primary);
   font-weight: bold;
   flex-shrink: 0;
   margin-top: 2px;
@@ -393,12 +401,12 @@ body {
 }
 
 .full-analysis-content::-webkit-scrollbar-thumb {
-  background: #00a8a8;
+  background: var(--primary);
   border-radius: 4px;
 }
 
 .full-analysis-content::-webkit-scrollbar-thumb:hover {
-  background: #008888;
+  background: var(--primary-dark);
 }
 
 /* Metadata */
@@ -419,11 +427,11 @@ body {
 
 .meta-label {
   font-weight: 600;
-  color: #00a8a8;
+  color: var(--primary);
 }
 
 .new-analysis-btn {
-  background: linear-gradient(135deg, #00a8a8 0%, #0088aa 100%);
+  background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
   color: white;
   border: none;
   padding: 12px 24px;
@@ -431,12 +439,12 @@ body {
   cursor: pointer;
   font-weight: 600;
   transition: all 0.3s ease;
-  box-shadow: 0 4px 12px rgba(0, 168, 168, 0.3);
+  box-shadow: 0 4px 12px rgba(11, 94, 215, 0.3);
 }
 
 .new-analysis-btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(0, 168, 168, 0.4);
+  box-shadow: 0 6px 16px rgba(11, 94, 215, 0.4);
 }
 
 @media (max-width: 768px) {

@@ -25,9 +25,9 @@
    copy .env.example .env
    ```
 
-6. **IMPORTANT**: Edit `backend\.env` and add your OpenAI API key:
+6. **IMPORTANT**: Edit `backend\.env` and add your Groq API key:
    ```
-   OPENAI_API_KEY=sk-your-actual-api-key-here
+   GROQ_API_KEY=gsk-your-actual-api-key-here
    ```
 
 7. Start the backend:
@@ -65,7 +65,7 @@ The app should open automatically at `http://localhost:3000`
 ### Backend won't start
 - Make sure Python 3.8+ is installed
 - Check if port 5000 is available
-- Verify OpenAI API key is set in `.env`
+- Verify Groq API key is set in `.env`
 
 ### Frontend won't start
 - Make sure Node.js 14+ is installed
@@ -73,15 +73,15 @@ The app should open automatically at `http://localhost:3000`
 - Check if port 3000 is available
 
 ### Analysis fails
-- Verify OpenAI API key is valid
-- Check your OpenAI account has credits
+- Verify Groq API key is valid
+- Check your Groq account and model access
 - Look at backend terminal for error messages
 
-## Getting OpenAI API Key
+## Getting Groq API Key
 
-1. Go to https://platform.openai.com/
+1. Go to https://console.groq.com/
 2. Sign up or log in
-3. Go to API Keys section
+3. Open the API Keys section
 4. Create a new secret key
 5. Copy and paste it in `backend\.env`
 
@@ -96,7 +96,7 @@ The app should open automatically at `http://localhost:3000`
 
 ## Next Steps
 
-- Add your OpenAI API key
+- Add your Groq API key
 - Test with your own resume
 - Customize the analysis prompts in `backend/services/analyzer.py`
 - Modify the UI styling in `frontend/src/App.css`

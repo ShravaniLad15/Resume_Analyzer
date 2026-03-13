@@ -42,37 +42,28 @@ function AnalysisResults({ results, onNewAnalysis }) {
   const extractScoresFromAnalysis = (text) => {
     // Find "Overall Score: XX" or "Overall Score **XX**"
     const overallMatch = text.match(/Overall Score[:\s]+\**(\d+)\**/i);
-    const overallScore = overallMatch ? parseInt(overallMatch[1]) : 75;
+    const overallScore = overallMatch ? parseInt(overallMatch[1]) : null;
 
     // Find "ATS Compatibility Score: XX" or similar
     const atsMatch = text.match(/ATS[^:]*Compatibility[^:]*Score[:\s]+\**(\d+)\**/i);
-    const atsScore = atsMatch ? parseInt(atsMatch[1]) : 70;
+    const atsScore = atsMatch ? parseInt(atsMatch[1]) : null;
 
     return { overallScore, atsScore };
   };
 
-  const cleanText = (text) => {
-    // Remove leading/trailing asterisks and clean up formatting
-    return text
-      .split('\n')
-      .map(line => {
-        // Remove ** and * from headers and content
-        return line
-          .replace(/^\*+/, '') // Remove leading asterisks
-          .replace(/\*+$/, '') // Remove trailing asterisks
-          .replace(/\*\*/g, '') // Remove bold markers
-          .trim();
-      })
-      .filter(line => line.length > 0) // Remove empty lines
-      .join('\n');
-  };
-
   const sections = parseAnalysis(results.analysis);
 
-  // Extract scores directly from the full analysis text
-  const { overallScore, atsScore } = extractScoresFromAnalysis(results.analysis);
+  // Prefer backend numeric fields for deterministic display; fallback to text extraction.
+  const parsedScores = extractScoresFromAnalysis(results.analysis || '');
+  const overallScore = Number.isFinite(results.overall_score)
+    ? results.overall_score
+    : (parsedScores.overallScore ?? 0);
+  const atsScore = Number.isFinite(results.ats_score)
+    ? results.ats_score
+    : (parsedScores.atsScore ?? 0);
+  const detailedAnalysis = results.analysis_json?.detailed_analysis || '';
 
-  const ScoreCard = ({ label, score, color = '#00a8a8' }) => (
+  const ScoreCard = ({ label, score, color = '#0B3D56' }) => (
     <div className="score-card" style={{ borderLeftColor: color }}>
       <div className="score-label">{label}</div>
       <div className="score-value">{score}</div>
@@ -110,8 +101,8 @@ function AnalysisResults({ results, onNewAnalysis }) {
 
       {/* Score Cards */}
       <div className="scores-grid">
-        <ScoreCard label="Overall Score" score={overallScore} color="#00a8a8" />
-        <ScoreCard label="ATS Compatibility" score={atsScore} color="#0088aa" />
+        <ScoreCard label="Overall Score" score={overallScore} color="#0B3D56" />
+        <ScoreCard label="ATS Compatibility" score={atsScore} color="#5BA3C3" />
       </div>
 
       {/* Sections */}
@@ -140,7 +131,7 @@ function AnalysisResults({ results, onNewAnalysis }) {
       <div className="full-analysis-box">
         <h3 className="section-title">📝 Detailed Analysis</h3>
         <div className="full-analysis-content">
-          {cleanText(results.analysis)}
+          {detailedAnalysis || 'Detailed analysis is not available for this run.'}
         </div>
       </div>
 

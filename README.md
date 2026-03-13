@@ -1,11 +1,11 @@
 # Resume Analyzer
 
-An AI-powered resume analysis tool that provides instant feedback and suggestions for improvement. Built with React (frontend) and Flask (backend), leveraging OpenAI's GPT models for intelligent analysis.
+An AI-powered resume analysis tool that provides instant feedback and suggestions for improvement. Built with React (frontend) and Flask (backend), leveraging Groq-hosted models for intelligent analysis.
 
 ## 🌟 Features
 
 - **PDF & DOCX Support**: Upload resumes in PDF or DOCX format
-- **AI-Powered Analysis**: Get comprehensive feedback using OpenAI GPT
+- **AI-Powered Analysis**: Get comprehensive feedback using Groq
 - **Job Matching**: Optional job description matching for targeted feedback
 - **ATS Optimization**: Receive ATS compatibility scores and suggestions
 - **Clean UI**: Modern, responsive interface with drag-and-drop upload
@@ -40,7 +40,7 @@ resume_analyzer/
 
 - Python 3.8+
 - Node.js 14+
-- OpenAI API Key
+- Groq API Key
 
 ### Backend Setup
 
@@ -67,9 +67,9 @@ copy .env.example .env  # Windows
 # cp .env.example .env  # macOS/Linux
 ```
 
-5. Add your OpenAI API key to `.env`:
+5. Add your Groq API key to `.env`:
 ```
-OPENAI_API_KEY=your-api-key-here
+GROQ_API_KEY=your-api-key-here
 ```
 
 6. Run the backend server:
@@ -148,8 +148,8 @@ Body: { "resume_text": "..." }
 | `FLASK_ENV` | Environment mode | `development` |
 | `PORT` | Backend port | `5000` |
 | `HOST` | Backend host | `0.0.0.0` |
-| `OPENAI_API_KEY` | OpenAI API key | Required |
-| `LLM_MODEL` | OpenAI model to use | `gpt-3.5-turbo` |
+| `GROQ_API_KEY` | Groq API key | Required |
+| `GROQ_MODEL` | Groq model to use | `llama-3.3-70b-versatile` |
 | `UPLOAD_FOLDER` | Upload directory | `uploads` |
 | `CORS_ORIGINS` | Allowed CORS origins | `http://localhost:3000` |
 
@@ -256,4 +256,4 @@ Built by [Your Name] - [Your Email]
 
 ---
 
-**Note**: Make sure to add your OpenAI API key in the backend `.env` file before running the application.
+**Note**: Make sure to add your Groq API key in the backend `.env` file before running the application.

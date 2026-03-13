@@ -192,8 +192,8 @@ if __name__ == '__main__':
     print(f"Environment: {Config.FLASK_ENV}")
     print(f"CORS Origins: {Config.CORS_ORIGINS}")
     
-    if not Config.OPENAI_API_KEY:
-        print("\n⚠️  WARNING: OPENAI_API_KEY not set. Please configure it in .env file")
+    if not Config.GROQ_API_KEY:
+        print("\n⚠️  WARNING: GROQ_API_KEY not set. Please configure it in .env file")
     
     app.run(
         host=Config.HOST,
